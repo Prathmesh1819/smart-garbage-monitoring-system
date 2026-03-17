@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Garbage - Smart Garbage System</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo">♻️ Smart Garbage</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="report.html" class="active">Report</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Report Section -->
+<section class="report-section">
+  <h2>Report Garbage Issue</h2>
+  <p>
+    Help us keep the city clean and green 🌱.  
+    Our system uses <b>smart waste segregation</b> to improve sanitation.
+  </p>
+
+  <form class="report-form" id="reportForm">
+
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+    </div>
+
+    <div class="form-group">
+  <label><i class="fas fa-map-marker-alt"></i> Location</label>
+  <input type="text" id="location" placeholder="Enter location" required />
+
+  <button type="button" id="getLocation" class="btn" style="margin-top:10px;">
+    📍 Use Current Location
+  </button>
+</div>
+
+    <!-- Waste Segregation -->
+    <div class="form-group">
+      <label><i class="fas fa-recycle"></i> Type of Waste</label>
+      <select id="wasteType" required>
+        <option value="">-- Select Waste Type --</option>
+        <option value="Dry">Dry Waste</option>
+        <option value="Wet">Wet Waste</option>
+        <option value="Plastic">Plastic</option>
+        <option value="Hazardous">Hazardous / E-waste</option>
+      </select>
+      <small style="color:#388e3c;">
+        ♻️ AI-assisted waste classification improves segregation accuracy
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label><i class="fas fa-align-left"></i> Description</label>
+      <textarea id="description" rows="4" placeholder="Describe the garbage issue..." required></textarea>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="form-group">
+      <label><i class="fas fa-camera"></i> Upload Image (optional)</label>
+      <input type="file" id="image" accept="image/*" />
+    </div>
+
+    <!-- Webcam Capture -->
+    <div class="form-group">
+      <label><i class="fas fa-video"></i> Capture Using Camera</label>
+
+      <video id="video" width="260" autoplay style="display:none; border-radius:10px;"></video>
+      <canvas id="canvas" width="260" height="180" style="display:none;"></canvas>
+
+      <div style="margin-top:10px;">
+        <button type="button" id="openCamera" class="btn">
+          📷 Use Camera
+        </button>
+        <button type="button" id="captureImage" class="btn" style="display:none;">
+          📸 Capture Image
+        </button>
+        <button type="button" id="switchCamera" class="btn" style="display:none;">
+  🔄 Switch Camera
+</button>
+      </div>
+
+      <!-- Captured Image Preview -->
+<img id="capturedPreview"
+style="display:none; margin-top:10px; width:160px; border-radius:10px; border:2px solid #4caf50;" />
+<small id="captureMsg" style="display:none; color:#2e7d32;">
+✔ Image captured successfully
+</small>
+
+    </div>
+
+    <button type="submit" class="btn">
+      <i class="fas fa-paper-plane"></i> Submit Report
+    </button>
+
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Smart Garbage System | Designed for Smart Cities 🌱</p>
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<!-- Config + Logic -->
+<script src="firebase.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
