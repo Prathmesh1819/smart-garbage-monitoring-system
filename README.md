@@ -1,0 +1,1 @@
+# smart-garbage-monitoring-system
